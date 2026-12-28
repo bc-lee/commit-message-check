@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "commit-message-check"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check Git commit message display width and allowed characters"
 requires-python = ">=3.11"
 dependencies = []
