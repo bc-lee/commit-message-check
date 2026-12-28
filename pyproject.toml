@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "commit-message-check"
+version = "0.1.0"
+description = "Check Git commit message display width and allowed characters"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+commit-message-check = "commit_message_check.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy==2.5.0",
+    "pre-commit==4.7.0",
+    "pre-commit-hooks==6.0.0",
+    "ruff==0.17.7",
+]
+
+[tool.uv]
+required-version = ">=0.13.5"
+exclude-newer = "7 days"
+
+[tool.ruff]
+target-version = "py311"
+indent-width = 2
+line-length = 79
+
+[tool.ruff.lint]
+extend-select = ["E501", "I"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+check_untyped_defs = true

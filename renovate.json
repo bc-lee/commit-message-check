@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>bc-lee/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Disable routine minor and patch updates",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchJsonata": [
+        "$not(isVulnerabilityAlert = true or $exists(vulnerabilityFixVersion))"
+      ],
+      "enabled": false
+    }
+  ]
+}

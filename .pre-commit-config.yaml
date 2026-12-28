@@ -1,0 +1,53 @@
+minimum_pre_commit_version: '4.7.0'
+
+repos:
+  # Run uv sync --locked before invoking the hooks.
+  - repo: local
+    hooks:
+      - id: check-added-large-files
+        name: Check for large added files
+        entry: uv run --locked --no-sync check-added-large-files
+        language: unsupported
+        types: [file]
+      - id: check-json
+        name: Check JSON files
+        entry: uv run --locked --no-sync check-json
+        language: unsupported
+        types: [json]
+      - id: check-toml
+        name: Check TOML files
+        entry: uv run --locked --no-sync check-toml
+        language: unsupported
+        types: [toml]
+      - id: check-yaml
+        name: Check YAML files
+        entry: uv run --locked --no-sync check-yaml
+        language: unsupported
+        types: [yaml]
+      - id: end-of-file-fixer
+        name: Fix end of files
+        entry: uv run --locked --no-sync end-of-file-fixer
+        language: unsupported
+        types: [text]
+      - id: trailing-whitespace
+        name: Trim trailing whitespace
+        entry: uv run --locked --no-sync trailing-whitespace-fixer
+        language: unsupported
+        types: [text]
+        args: [--markdown-linebreak-ext=md]
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run --locked --no-sync ruff check
+        language: unsupported
+        types: [python]
+      - id: ruff-format
+        name: Ruff format check
+        entry: uv run --locked --no-sync ruff format --check
+        language: unsupported
+        types: [python]
+      - id: mypy
+        name: Check Python types with mypy
+        entry: uv run --locked --no-sync mypy
+        language: unsupported
+        types: [python]
+        pass_filenames: false
